@@ -35,3 +35,20 @@ CREATE TABLE IF NOT EXISTS bookings (
     FOREIGN KEY (shop_id) REFERENCES shops(id) ON DELETE CASCADE,
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 );
+-- 1. Thêm thông tin Quán 1
+INSERT INTO shops (shop_name, address, phone)
+VALUES ('Honey Nail - Co so 1 (Ha Noi)', '123 Cau Giay, Ha Noi', '0901111111');
+
+-- 2. Thêm tài khoản quản lý quán và 1 khách hàng của Quán 1
+-- (Giả sử id của quán vừa tạo là 1)
+INSERT INTO users (shop_id, role, full_name, email, phone, password)
+VALUES
+(1, 'shop_admin', 'Nguyen Thi Admin 1', 'admin1@honeynail.vn', '0901111111', '123456'),
+(1, 'user', 'Tran Mai Linh', 'linh.tran@gmail.com', '0987654321', '123456');
+
+-- 3. Thêm 2 lịch hẹn của khách tại Quán 1
+-- (shop_id = 1, user_id = 2 là khách Tran Mai Linh)
+INSERT INTO bookings (shop_id, user_id, customer_name, phone, service_name, booking_date, booking_time, status)
+VALUES
+(1, 2, 'Tran Mai Linh', '0987654321', 'Son gel + Ve mong nghe thuat', '2027-01-05', '14:00:00', 'Xác nhận'),
+(1, 2, 'Tran Mai Linh', '0987654321', 'Cat da + Duong mong', '2027-01-10', '10:30:00', 'Chờ xử lý');
