@@ -1,6 +1,3 @@
-CREATE DATABASE IF NOT EXISTS honeynail_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE honeynail_db;
-
 -- 1. Bảng lưu danh sách các tiệm (mỗi tiệm là 1 tenant riêng biệt)
 CREATE TABLE IF NOT EXISTS shops (
     id INT AUTO_INCREMENT PRIMARY KEY,
